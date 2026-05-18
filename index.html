@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUTEAUT Instagram運用方針資料</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #fffdf8;
+      --ink: #26231f;
+      --muted: #756f66;
+      --line: #ded6ca;
+      --soft: #eee7dc;
+      --accent: #8c6d4f;
+      --accent-dark: #5e4733;
+      --green: #71846b;
+      --rose: #b27670;
+      --shadow: 0 18px 48px rgba(71, 54, 35, 0.12);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(190, 164, 137, .36), transparent 360px),
+        radial-gradient(circle at 90% 8%, rgba(113, 132, 107, .18), transparent 340px),
+        var(--bg);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3 { margin-top: 0; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247,244,238,.9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      color: var(--accent-dark);
+      box-shadow: 0 8px 22px rgba(71,54,35,.08);
+    }
+    .nav { display: flex; gap: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .nav a { padding: 10px 12px; border-radius: 999px; }
+    .nav a:hover { background: var(--soft); color: var(--ink); }
+
+    .hero { padding: 84px 0 58px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,253,248,.72);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    h1 { margin: 24px 0; font-size: clamp(38px, 6vw, 76px); line-height: 1.08; letter-spacing: -.05em; }
+    .lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 720px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-weight: 800;
+    }
+    .btn.primary { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+
+    .product-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,253,248,.95), rgba(238,231,220,.72));
+      box-shadow: var(--shadow);
+    }
+    .product-visual {
+      min-height: 320px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(221,214,202,.62));
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pack {
+      width: 172px;
+      height: 230px;
+      border-radius: 8px 8px 20px 20px;
+      background: linear-gradient(170deg, #fbfbf8, #e9e7df 58%, #d9d5ca);
+      box-shadow: 0 32px 50px rgba(70,55,39,.18);
+      transform: rotate(-4deg);
+      position: relative;
+    }
+    .pack::before { content: ""; position: absolute; top: 24px; left: 0; right: 0; height: 14px; border-top: 1px solid rgba(110,106,97,.2); border-bottom: 1px solid rgba(110,106,97,.18); }
+    .pack::after { content: "GUTEAUT"; position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); font-family: Georgia, serif; letter-spacing: .12em; font-size: 24px; color: rgba(38,35,31,.7); }
+    .pill { position: absolute; width: 21px; height: 52px; border-radius: 999px; background: linear-gradient(90deg, #f7f2e8, #fffaf0 45%, #d8d0bc); box-shadow: 0 12px 24px rgba(70,55,39,.16); }
+    .pill.one { left: 54px; bottom: 48px; transform: rotate(58deg); }
+    .pill.two { right: 64px; bottom: 44px; transform: rotate(-34deg); }
+    .pill.three { right: 95px; top: 60px; transform: rotate(76deg); }
+    .note { margin-top: 18px; padding: 16px; border-radius: 18px; background: rgba(255,253,248,.78); color: var(--muted); font-size: 14px; }
+
+    .section { padding: 68px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 28px; }
+    .tag { display: inline-flex; padding: 5px 12px; border-radius: 999px; background: var(--soft); color: var(--accent-dark); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+    h2 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -.04em; }
+    .section-desc { max-width: 650px; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card, .metric, .panel, .timeline-card, .check-item, .okng-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,253,248,.88);
+      box-shadow: 0 12px 32px rgba(70,55,39,.06);
+    }
+    .card { padding: 24px; }
+    .card h3 { font-size: 21px; line-height: 1.45; margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted); font-size: 15px; }
+    .number { width: 42px; height: 42px; border-radius: 50%; background: var(--accent-dark); color: #fff; display: grid; place-items: center; font-weight: 900; margin-bottom: 18px; }
+
+    .metric { padding: 22px; }
+    .metric-value { display: block; color: var(--accent-dark); font-size: 30px; font-weight: 900; letter-spacing: -.04em; }
+    .metric-label { display: block; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    .calc {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,253,248,.96), rgba(238,231,220,.7));
+      box-shadow: var(--shadow);
+    }
+    .field label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .field input { width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-weight: 800; }
+    .result { grid-column: span 3; display: flex; justify-content: space-between; gap: 24px; padding: 20px; border-radius: 18px; background: var(--accent-dark); color: #fff; }
+    .result p { margin-bottom: 4px; color: rgba(255,255,255,.78); }
+    .result strong { font-size: clamp(25px, 4vw, 42px); line-height: 1; }
+
+    .persona { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
+    .quote { min-height: 330px; padding: 34px; border-radius: 28px; background: var(--accent-dark); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow); }
+    .quote blockquote { margin: 0; font-size: clamp(26px, 4vw, 42px); line-height: 1.35; font-weight: 900; letter-spacing: -.04em; }
+    .persona-list { display: grid; gap: 14px; }
+    .persona-item { display: flex; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,253,248,.88); }
+    .persona-icon { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-dark); font-weight: 900; }
+    .persona-item p { color: var(--muted); }
+
+    .tabs { border: 1px solid var(--line); border-radius: 28px; background: rgba(255,253,248,.86); box-shadow: var(--shadow); overflow: hidden; }
+    .tab-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; background: rgba(238,231,220,.65); }
+    .tab-btn { padding: 14px; border: 0; border-radius: 16px; background: transparent; color: var(--muted); font-weight: 900; cursor: pointer; }
+    .tab-btn.active { background: var(--paper); color: var(--ink); box-shadow: 0 8px 20px rgba(70,55,39,.08); }
+    .tab-panel { display: none; padding: 30px; }
+    .tab-panel.active { display: block; }
+    .panel-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 26px; }
+    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .list li { position: relative; padding-left: 28px; color: var(--muted); }
+    .list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .example { padding: 22px; border-radius: 22px; background: var(--soft); }
+    .script { display: grid; gap: 12px; margin-top: 16px; }
+    .step { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 14px; border-radius: 16px; border: 1px solid rgba(140,109,79,.16); background: rgba(255,253,248,.72); }
+    .step b { color: var(--accent-dark); font-size: 13px; }
+
+    .campaign { padding: 42px; border-radius: 30px; background: linear-gradient(135deg, var(--accent-dark), #3d3228); color: #fff; box-shadow: var(--shadow); }
+    .campaign h2 { font-size: clamp(30px, 5vw, 56px); }
+    .campaign p { color: rgba(255,255,255,.78); }
+
+    .timeline { display: grid; gap: 16px; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 23px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
+    .timeline-item { display: grid; grid-template-columns: 48px 1fr; gap: 18px; position: relative; }
+    .dot { z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-dark); color: #fff; font-weight: 900; }
+    .timeline-card { padding: 22px; }
+    .timeline-card p { color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,253,248,.9); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--accent-dark); background: var(--soft); font-size: 13px; }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+
+    .okng { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .okng-card { padding: 24px; }
+    .ng h3 { color: var(--rose); }
+    .ok h3 { color: var(--green); }
+
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; counter-reset: item; }
+    .check-item { padding: 16px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-weight: 700; }
+    .check-item::before { counter-increment: item; content: counter(item, decimal-leading-zero); flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-dark); font-size: 12px; font-weight: 900; }
+
+    details { border: 1px solid var(--line); border-radius: 18px; background: rgba(255,253,248,.9); padding: 0 20px; }
+    details + details { margin-top: 12px; }
+    summary { cursor: pointer; padding: 18px 0; font-weight: 900; }
+    details p { color: var(--muted); }
+
+    .footer { padding: 42px 0 60px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .persona, .panel-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .calc { grid-template-columns: 1fr; }
+      .result { grid-column: span 1; flex-direction: column; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav { display: none; }
+      .hero { padding: 56px 0 38px; }
+      .section { padding: 52px 0; }
+      .section-head { display: block; }
+      .grid-3, .grid-4, .okng, .checklist { grid-template-columns: 1fr; }
+      .tab-list { grid-template-columns: 1fr; }
+      .tab-panel { padding: 22px; }
+      .step { grid-template-columns: 1fr; }
+      .campaign { padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-mark">G</span><span>GUTEAUT SNS STRATEGY</span></a>
+      <nav class="nav">
+        <a href="#goal">目的</a>
+        <a href="#target">ターゲット</a>
+        <a href="#channels">運用方針</a>
+        <a href="#campaign">企画</a>
+        <a href="#roadmap">90日計画</a>
+        <a href="#kpi">KPI</a>
+        <a href="#compliance">表現注意</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Instagram運用方針資料</span>
+          <h1>ちゃんとできない日にも、きれいを諦めない。</h1>
+          <p class="lead">GUTEAUTを「美容にストイックな人向けサプリ」ではなく、忙しく働く20代後半〜30代女性のための<strong>お守りインナーケア</strong>としてInstagram上で育てるための運用設計です。</p>
+          <div class="btns">
+            <a class="btn primary" href="#goal">資料を読む</a>
+            <a class="btn" href="#campaign">最重要企画を見る</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-visual">
+            <div class="pack"></div>
+            <span class="pill one"></span><span class="pill two"></span><span class="pill three"></span>
+          </div>
+          <p class="note">商品を強く売り込むよりも、共感・信頼・日常化を積み重ね、公式HPへのアクセスと定期購入につなげます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="tag">GOAL</span><h2>目的と売上目標</h2></div>
+          <p class="section-desc">Instagram運用の目的は、認知・フォロワー・公式HP流入・定期購入を増やし、現状から売上を+50万円伸ばすことです。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><span class="number">1</span><h3>認知を増やす</h3><p>まだGUTEAUTを知らない人に、リールや共感投稿で出会ってもらいます。</p></article>
+          <article class="card"><span class="number">2</span><h3>信頼を作る</h3><p>サロン発ブランド、オーナーの想い、PR担当の顔出しで安心感を作ります。</p></article>
+          <article class="card"><span class="number">3</span><h3>定期購入へつなげる</h3><p>ストーリーズやハイライトから公式HPへ誘導し、定期登録を増やします。</p></article>
+        </div>
+        <div class="grid-4" style="margin-top:32px;">
+          <div class="metric"><span class="metric-value">233</span><span class="metric-label">現在のInstagramフォロワー</span></div>
+          <div class="metric"><span class="metric-value">約55万</span><span class="metric-label">実質の月間定期売上目安</span></div>
+          <div class="metric"><span class="metric-value">+50万</span><span class="metric-label">今回積みたい追加売上</span></div>
+          <div class="metric"><span class="metric-value">約74件</span><span class="metric-label">6,800円換算の必要新規定期数</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="tag">SIMULATION</span><h2>必要な定期購入数を計算</h2></div>
+          <p class="section-desc">目標売上と定期価格を入力すると、必要な新規定期購入数を自動計算できます。</p>
+        </div>
+        <div class="calc">
+          <div class="field"><label for="targetSales">追加で作りたい売上</label><input id="targetSales" type="number" value="500000" min="0" step="1000"></div>
+          <div class="field"><label for="subscriptionPrice">定期購入1件あたりの売上</label><input id="subscriptionPrice" type="number" value="6800" min="1" step="100"></div>
+          <div class="field"><label for="conversionRate">Instagram→公式HP後の購入率</label><input id="conversionRate" type="number" value="3" min="0.1" max="100" step="0.1"></div>
+          <div class="result"><div><p>必要な新規定期購入数</p><strong id="requiredCustomers">74件</strong></div><div><p>購入率から見た必要な公式HPアクセス</p><strong id="requiredClicks">2,467クリック</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="target" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="tag">TARGET</span><h2>狙うべきターゲット</h2></div>
+          <p class="section-desc">ターゲットは、美容への関心はあるけれど、忙しさや疲れで毎日完璧にはできない女性です。</p>
+        </div>
+        <div class="persona">
+          <div class="quote"><blockquote>ちゃんと美容を頑張りたい。<br>でも、毎日は無理。</blockquote></div>
+          <div class="persona-list">
+            <div class="persona-item"><span class="persona-icon">年</span><div><h3>20代後半〜30代女性</h3><p>美容感度があり、インフルエンサーや芸能人のような綺麗さに憧れている。</p></div></div>
+            <div class="persona-item"><span class="persona-icon">仕</span><div><h3>仕事を頑張っている</h3><p>日々忙しく、食事・睡眠・スキンケアが乱れる日もある。</p></div></div>
+            <div class="persona-item"><span class="persona-icon">本</span><div><h3>少し自分に甘い自覚がある</h3><p>栄養的な食事を選ぶのが面倒、メイクを落とさず寝てしまう日がある。</p></div></div>
+            <div class="persona-item"><span class="persona-icon">美</span><div><h3>肌と腸内環境が気になる</h3><p>外側のケアだけでなく、インナーケアも取り入れたいと思っている。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="positioning" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="tag">POSITIONING</span><h2>GUTEAUTの見せ方</h2></div>
+          <p class="section-desc">商品説明から入るのではなく、生活者の共感から入って「これなら続けられそう」と思ってもらいます。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>単なる美容サプリではない</h3><p>「効果」を前面に押すより、忙しい日にも続けやすい美容習慣として見せます。</p></article>
+          <article class="card"><h3>お守りインナーケア</h3><p>完璧に美容を頑張れない日でも、これだけは続けるという安心感を作ります。</p></article>
+          <article class="card"><h3>サロン発の信頼</h3><p>MOUサロンの知見、オーナーの開発背景、スタッフの声を活用します。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="tag">CHANNEL</span><h2>投稿形式別の運用方針</h2></div>
+          <p class="section-desc">リール・フィード投稿・ストーリーズは、それぞれ役割が違います。目的に合わせて使い分けます。</p>
+        </div>
+        <div class="tabs">
+          <div class="tab-list">
+            <button class="tab-btn active" type="button" data-tab="reels">リール</button>
+            <button class="tab-btn" type="button" data-tab="feed">フィード投稿</button>
+            <button class="tab-btn" type="button" data-tab="stories">ストーリーズ</button>
+          </div>
+          <div class="tab-panel active" id="reels">
+            <div class="panel-grid">
+              <div><h3>役割：新しい人に知ってもらう</h3><p>リールは、GUTEAUTを知らない人に届けるための入口です。商品説明よりも、ターゲットの「あるある」から入ります。</p><ul class="list"><li>認知を増やす</li><li>共感してもらう</li><li>プロフィールを見てもらう</li><li>フォローにつなげる</li></ul></div>
+              <div class="example"><h3>リール台本例：昨日メイク落とさず寝た人へ</h3><div class="script"><div class="step"><b>0〜2秒</b><span>昨日、メイク落とさず寝た。そんな日ありますよね。</span></div><div class="step"><b>3〜8秒</b><span>仕事も美容も、完璧にできる日ばかりじゃない。</span></div><div class="step"><b>9〜15秒</b><span>だから私は「これだけは続ける美容」を決めています。</span></div><div class="step"><b>16〜22秒</b><span>GUTEAUTを飲むシーンを見せる。</span></div><div class="step"><b>23〜30秒</b><span>ちゃんとできない日の、お守りインナーケア。</span></div></div></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="feed">
+            <div class="panel-grid">
+              <div><h3>役割：理解と信頼を作る</h3><p>フィード投稿は、GUTEAUTを詳しく知ってもらう場所です。1枚画像より、複数枚のカルーセル投稿を基本にします。</p><ul class="list"><li>商品理解を深める</li><li>保存してもらう</li><li>不安を解消する</li><li>定期購入を検討してもらう</li></ul></div>
+              <div class="example"><h3>カルーセル構成例</h3><div class="script"><div class="step"><b>1枚目</b><span>肌づくり、外側だけで頑張りすぎてない？</span></div><div class="step"><b>2枚目</b><span>忙しいと、食事・睡眠・スキンケアが乱れやすい。</span></div><div class="step"><b>3枚目</b><span>肌のために全部やるのは、正直むずかしい。</span></div><div class="step"><b>4枚目</b><span>だから、続けやすいインナーケアという選択。</span></div><div class="step"><b>5枚目</b><span>GUTEAUTは、腸内環境に着目したお守りサプリ。</span></div><div class="step"><b>最後</b><span>詳しくはプロフィールの公式HPへ。</span></div></div></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="stories">
+            <div class="panel-grid">
+              <div><h3>役割：毎日の接点と購入導線</h3><p>ストーリーズは、フォロワーと日常的につながる場所です。投票・質問箱・リンク誘導を使って購入に近づけます。</p><ul class="list"><li>親近感を作る</li><li>毎日思い出してもらう</li><li>質問や投票で反応をもらう</li><li>公式HPへ誘導する</li></ul></div>
+              <div class="example"><h3>1日のストーリーズ例</h3><div class="script"><div class="step"><b>朝</b><span>「昨日、メイク落とせた？」投票：落とせた／無理だった</span></div><div class="step"><b>昼</b><span>「今日のランチ、ちゃんと選べた？」</span></div><div class="step"><b>夜</b><span>PR担当がGUTEAUTを飲む様子を投稿</span></div><div class="step"><b>随時</b><span>質問箱：「肌やインナーケアで気になることありますか？」</span></div><div class="step"><b>導線</b><span>リンクスタンプ：「GUTEAUTを詳しく見る」</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="account" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">ACCOUNT ROLE</span><h2>公式・オーナー・PR担当・サロンの役割</h2></div><p class="section-desc">GUTEAUTは、公式アカウントだけでなく「人」と「サロン」の信頼を組み合わせることで強くなります。</p></div>
+        <div class="grid-4">
+          <article class="card"><h3>公式アカウント</h3><p>商品理解と購入導線を担う。飲み方、FAQ、お客様の声、30日チャレンジを発信。</p></article>
+          <article class="card"><h3>オーナー個人</h3><p>信頼と開発背景を担う。なぜ作ったのか、サロンで感じた課題、美容への考えを発信。</p></article>
+          <article class="card"><h3>PR担当</h3><p>共感と親近感を担う。実際に飲む様子、忙しい日の美容習慣、質問回答を発信。</p></article>
+          <article class="card"><h3>MOUサロン</h3><p>専門性と実績を担う。サロンでの提案、スタッフの声、ホームケアとの関係を発信。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campaign" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">CAMPAIGN</span><h2>最重要企画</h2></div><p class="section-desc">定期購入と相性が良い、30日間続ける企画を軸にします。</p></div>
+        <div class="campaign"><h2>ちゃんとできない日の、<br>30日お守り美容チャレンジ</h2><p>PR担当やモニターが30日間GUTEAUTを続ける様子を、リール・ストーリーズ・フィードで発信します。「これなら続けられそう」と感じてもらい、公式HPの定期購入へつなげます。</p></div>
+        <div class="grid-3" style="margin-top:18px;"><article class="card"><h3>リール</h3><p>飲み始め、途中経過、30日後の感想を短尺動画で見せる。</p></article><article class="card"><h3>ストーリーズ</h3><p>毎日の飲用リマインド、投票、質問箱、リンク誘導を行う。</p></article><article class="card"><h3>フィード</h3><p>30日の続け方、FAQ、モニターの声をカルーセルでまとめる。</p></article></div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">90 DAYS</span><h2>90日間の進め方</h2></div><p class="section-desc">最初の3か月は、土台整備・認知拡大・チャレンジ企画・定期購入導線強化の順で進めます。</p></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="dot">1</div><div class="timeline-card"><h3>1〜2週目：準備期間</h3><p>プロフィール文、ハイライト、投稿デザイン、公式HPリンク、ストーリーズの型を整えます。</p></div></div>
+          <div class="timeline-item"><div class="dot">2</div><div class="timeline-card"><h3>3〜6週目：認知を増やす期間</h3><p>リール週3本、フィード週2本、ストーリーズ毎日。PR担当とオーナーの発信も増やします。</p></div></div>
+          <div class="timeline-item"><div class="dot">3</div><div class="timeline-card"><h3>7〜10週目：30日チャレンジ期間</h3><p>PR担当とモニターの30日記録を発信。途中経過をリール化し、質問箱で疑問を集めます。</p></div></div>
+          <div class="timeline-item"><div class="dot">4</div><div class="timeline-card"><h3>11〜12週目：定期購入につなげる期間</h3><p>定期購入FAQ、スキップ・停止、価格、購入方法を説明し、公式HPへの導線を強化します。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kpi" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">KPI</span><h2>毎月見るべき数字</h2></div><p class="section-desc">Instagram運用では、フォロワー数だけでなく、公式HPクリック数と定期購入数まで追います。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>指標</th><th>見る理由</th><th>目標目安</th></tr></thead><tbody><tr><td>フォロワー数</td><td>アカウントの規模が大きくなっているかを見る</td><td>233人 → 1,000人以上</td></tr><tr><td>リール再生数</td><td>新しい人にどれだけ届いているかを見る</td><td>1本あたり3,000〜10,000再生</td></tr><tr><td>保存数</td><td>投稿が役に立ったと思われているかを見る</td><td>保存率2%以上</td></tr><tr><td>ストーリーズ閲覧数</td><td>フォロワーとの接触頻度を見る</td><td>フォロワーの20〜30%</td></tr><tr><td>公式HPクリック数</td><td>Instagramから購入導線へ送れているかを見る</td><td>月300〜800クリック</td></tr><tr><td>新規定期購入数</td><td>最終的に売上につながっているかを見る</td><td>まずは月15〜40件</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="compliance" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">COMPLIANCE</span><h2>薬機法・景表法で注意する表現</h2></div><p class="section-desc">サプリメントのため、効果を断定する表現は避けます。体験談を使う場合も、誰にでも同じ結果が出るような見せ方は避けます。</p></div>
+        <div class="okng">
+          <div class="okng-card ng"><h3>避けたい表現</h3><ul class="list"><li>ニキビが消える</li><li>便秘が治る</li><li>肌荒れが改善する</li><li>これを飲めば肌が綺麗になる</li><li>必ず効果が出る</li><li>たった数日で変わる</li><li>乳酸菌H16株を他社由来の別名で呼ぶ</li></ul></div>
+          <div class="okng-card ok"><h3>使いやすい表現</h3><ul class="list"><li>肌づくりをサポート</li><li>健やかな毎日を目指す</li><li>腸内環境に着目</li><li>忙しい日にも続けやすい</li><li>美容習慣として取り入れやすい</li><li>お守りインナーケア</li><li>ちゃんとできない日にも、きれいを諦めない</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="first-output" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="tag">FIRST OUTPUT</span><h2>最初に作るべきもの</h2></div><p class="section-desc">運用開始時は、投稿をなんとなく作るのではなく、先に必要な型を整えます。</p></div>
+        <div class="checklist"><div class="check-item">Instagramプロフィール文</div><div class="check-item">ハイライト7種類</div><div class="check-item">リール12本分の台本</div><div class="check-item">フィード8本分の投稿構成</div><div class="check-item">ストーリーズ30日分のテンプレート</div><div class="check-item">30日お守り美容チャレンジ企画</div><div class="check-item">モニターアンケート</div><div class="check-item">薬機法チェック済みの言い換え表</div><div class="check-item">オーナー個人Instagram用の投稿テーマ</div><div class="check-item">PR担当の顔出し投稿フォーマット</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <details open><summary>なぜ、最初から売り込み投稿をしないのか？</summary><p>フォロワーが少ない段階では、いきなり商品を売るよりも、まず共感・信頼・理解を作る必要があります。「これ、私のことだ」と感じてもらった後に商品説明をすると、購入検討につながりやすくなります。</p></details>
+        <details><summary>なぜ、PR担当の顔出しが必要なのか？</summary><p>サプリは継続購入の商品なので、「誰がすすめているのか」が重要です。PR担当が実際に飲む様子や日常を見せることで、ブランドに人間味が生まれ、ファン化につながります。</p></details>
+        <details><summary>30日チャレンジが定期購入と相性が良い理由は？</summary><p>GUTEAUTは30日分の商品なので、「まず30日続けてみる」という企画が自然です。ストーリーズで毎日接点を作りながら、公式HPへの導線を置くことで、定期購入を検討しやすくなります。</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">GUTEAUT Instagram Strategy / ちゃんとできない日にも、きれいを諦めない。</div></footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        panels.forEach(panel => panel.classList.remove('active'));
+        button.classList.add('active');
+        const target = document.getElementById(button.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    const targetSalesInput = document.getElementById('targetSales');
+    const priceInput = document.getElementById('subscriptionPrice');
+    const conversionInput = document.getElementById('conversionRate');
+    const requiredCustomers = document.getElementById('requiredCustomers');
+    const requiredClicks = document.getElementById('requiredClicks');
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat('ja-JP').format(value);
+    }
+
+    function updateCalculator() {
+      const targetSales = Number(targetSalesInput.value) || 0;
+      const price = Number(priceInput.value) || 1;
+      const conversionRate = Number(conversionInput.value) || 0.1;
+      const customers = Math.ceil(targetSales / price);
+      const clicks = Math.ceil(customers / (conversionRate / 100));
+      requiredCustomers.textContent = `${formatNumber(customers)}件`;
+      requiredClicks.textContent = `${formatNumber(clicks)}クリック`;
+    }
+
+    [targetSalesInput, priceInput, conversionInput].forEach(input => input.addEventListener('input', updateCalculator));
+    updateCalculator();
+  </script>
+</body>
+</html>
